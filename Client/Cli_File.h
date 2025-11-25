@@ -48,6 +48,7 @@ public:
   Cli();
   ~Cli();
   void set_Client();
+  void set_Main_Life(bool set);
   void send_All(string &buf);
   void recv_File();
 
@@ -60,6 +61,7 @@ public:
 
 private:
   int C_Soc_Fd; // RAII
+  bool main_Life = true;
   //================================================================
   pthread_t recv_tid; // JOIN
   int R_Ep_Fd;        // RAII

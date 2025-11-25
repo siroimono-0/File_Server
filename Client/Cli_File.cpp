@@ -39,15 +39,28 @@ void Cli::set_Client()
 
   this->createTh_Recv();
 
-  while (1)
+  while (this->main_Life)
   {
     string buf;
     getline(cin, buf);
+    if (buf == "Exit")
+    {
+      this->set_Main_Life(false);
+      uint64_t wakeUp = 1;
+      int ret_w = write(this->R_Event_Fd, &wakeUp, sizeof(wakeUp));
+      check::ck(string(__func__) + " write", ret_w, -1);
+      continue;
+    }
     send_All(buf);
   }
 
   int ret_J = pthread_join(this->recv_tid, nullptr);
   check::ck(string(__func__) + " pthread_join", ret_J, -1);
+}
+
+void Cli::set_Main_Life(bool set)
+{
+  this->main_Life = set;
 }
 
 void Cli::send_All(string &buf)
