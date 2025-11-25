@@ -31,7 +31,7 @@ void Cli::set_Client()
   st_addr.sin_family = AF_INET;
   st_addr.sin_port = htons(12345);
 
-  inet_pton(AF_INET, "127.0.0.1", &st_addr.sin_addr);
+  inet_pton(AF_INET, "192.168.37.131", &st_addr.sin_addr);
   socklen_t addr_Len = sizeof(st_addr);
 
   int ret_C = connect(this->C_Soc_Fd, (struct sockaddr *)&st_addr, addr_Len);
